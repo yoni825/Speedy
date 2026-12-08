@@ -1,19 +1,28 @@
 # Speedy
 
-Offline mental arithmetic practice for Windows (Zetamac inspiration).
+Offline mental arithmetic practice for Windows, inspired by Zetamac. Pick operations, number ranges and a time limit, then answer as many questions as you can. Correct answers advance instantly, no Enter needed.
 
 ## Download and install
 
-1. Open the repo's **Releases** page and download `Speedy_x.y.z_x64-setup.exe` from the latest release (you must be signed in to GitHub while the repo is private).
-2. Double-click it. The installer is small (about 4 MB). If your PC lacks Microsoft WebView2 (Windows 11 and updated Windows 10 already have it), the installer downloads it, so that one case needs internet. The app itself runs offline.
-3. The installer is **not code-signed**, so Windows SmartScreen will say "Windows protected your PC". Click **More info**, then **Run anyway**.
-4. Launch Speedy from the desktop or Start menu shortcut. No internet needed after install.
+1. Download the installer from the [latest release](https://github.com/yoni825/Speedy/releases/latest): `Speedy_x.y.z_x64-setup.exe` (about 4 MB). If the repo is private, sign in to GitHub first.
+2. Double-click it. Windows SmartScreen will say "Windows protected your PC" because the installer is not code-signed. Click **More info**, then **Run anyway**.
+3. Open Speedy from the desktop or Start menu shortcut.
 
-Your scores live in the app's local storage. Uninstalling may remove them.
+The app runs fully offline. The only time it needs internet is during install on a PC without Microsoft WebView2 (Windows 11 and updated Windows 10 already have it).
 
-To publish a new release: bump `version` in `src-tauri/tauri.conf.json`, then on GitHub go to **Releases > Draft a new release**, type a new tag like `v0.1.1`, and click **Publish**. The build attaches the installer in about 10 minutes. (Pushing a `v*` tag from the command line works too.)
+## How to play
 
-Builds from plain pushes are also under **Actions > build > Artifacts**, but GitHub deletes those after 90 days.
+- **Setup:** toggle + − × ÷, edit the number ranges, pick 30, 60, 120 or 300 seconds, pick a style. **Reset** restores defaults.
+- **Game:** type the answer. **Esc** quits without saving.
+- **Results:** your score, seconds per question, and history (best score, last 30 scores, last 10 runs) for runs with the same settings.
+
+Scores are stored on your PC. Uninstalling may remove them.
+
+## Publish a new version
+
+1. Bump `version` in `src-tauri/tauri.conf.json` and push to `main`.
+2. On GitHub go to **Releases > Draft a new release**, create a tag like `v0.1.1`, and click **Publish release**.
+3. About 10 minutes later the build attaches the installer to the release.
 
 ## Develop
 
