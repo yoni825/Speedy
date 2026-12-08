@@ -61,11 +61,15 @@ function Setup(p: { settings: Settings; setSettings: (s: Settings) => void; them
           <button key={d} className={s.duration === d ? "on" : ""} onClick={() => set({ duration: d })}>{d}s</button>
         ))}
       </div>
-      <div className="row">
-        <span className="label">Style</span>
-        <select value={p.theme} onChange={(e) => p.setTheme(Number(e.target.value))}>
-          {THEMES.map((t, i) => <option key={t[0]} value={i}>{t[0]}</option>)}
-        </select>
+      <div className="themes">
+        {THEMES.map(([name, bg, panel, fg, muted, accent, font, radius], i) => (
+          <button key={name} className={"swatch" + (p.theme === i ? " picked" : "")} aria-pressed={p.theme === i}
+            style={{ background: bg, color: fg, fontFamily: font, borderRadius: radius, borderColor: p.theme === i ? accent : panel }}
+            onClick={() => p.setTheme(i)}>
+            <span>{name}</span>
+            <span className="dots">{[accent, muted, fg].map((c, j) => <i key={j} style={{ background: c }} />)}</span>
+          </button>
+        ))}
       </div>
       <div className="row">
         <button onClick={() => p.setSettings(DEFAULTS)}>Reset</button>
