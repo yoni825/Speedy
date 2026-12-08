@@ -113,7 +113,7 @@ function Game({ settings, onQuit, onDone }: { settings: Settings; onQuit: () => 
       <div className="hud"><span>{Math.ceil(left)}s</span><span>Score {times.current.length}</span></div>
       <div className="question">{q.text}</div>
       <input ref={input} className="answer" autoFocus inputMode="numeric" value={value}
-        onChange={(e) => change(e.target.value)} onBlur={() => setTimeout(() => input.current?.focus())} />
+        onChange={(e) => change(e.target.value)} onBlur={() => setTimeout(() => document.hasFocus() && input.current?.focus())} />
       <p className="muted">Esc to quit</p>
     </main>
   );
