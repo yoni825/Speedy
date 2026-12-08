@@ -22,7 +22,9 @@ const okRange = (r: Range) => okNum(r.min) && okNum(r.max) && r.min <= r.max;
 
 export function isValid(s: Settings): boolean {
   return (
+    Object.keys(s.ops).every((k) => ["+", "-", "*", "/"].includes(k)) &&
     Object.values(s.ops).some(Boolean) &&
+    s.add.length === 2 && s.mul.length === 2 &&
     [...s.add, ...s.mul].every(okRange) &&
     DURATIONS.includes(s.duration)
   );
@@ -50,5 +52,7 @@ export function nextQuestion(s: Settings, prev: string | null, rnd: () => number
   for (let i = 0; i < 20 && q.text === prev; i++) q = makeQuestion(s, rnd);
   return q;
 }
+
+export const isCorrect = (v: string, answer: number) => v.trim() !== "" && Number(v) === answer;
 
 export const settingsKey = (s: Settings) => JSON.stringify([s.ops, s.add, s.mul, s.duration]);

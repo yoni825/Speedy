@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULTS, isValid, makeQuestion, nextQuestion, Op, Settings } from "./game";
+import { DEFAULTS, isCorrect, isValid, makeQuestion, nextQuestion, Op, Settings } from "./game";
 
 const only = (op: Op, s: Settings = DEFAULTS): Settings => ({ ...s, ops: { "+": false, "-": false, "*": false, "/": false, [op]: true } });
 const nums = (text: string) => text.split(/ [^\d] /).map(Number);
@@ -68,5 +68,12 @@ describe("settings validation", () => {
     ["too big", { ...DEFAULTS, mul: [r(2, 12), r(2, 1000001)] }],
     ["empty (NaN)", { ...DEFAULTS, add: [r(NaN, 5), r(2, 100)] }],
     ["bad duration", { ...DEFAULTS, duration: 45 }],
+    ["unknown op key", { ...DEFAULTS, ops: { x: true } }],
+    ["one range only", { ...DEFAULTS, add: [r(2, 100)] }],
   ])("rejects %s", (_, s) => expect(isValid(s as Settings)).toBe(false));
+});
+
+describe("answer check", () => {
+  it.each([["", 0, false], ["  ", 0, false], ["12", 13, false], ["13", 13, true], [" 13", 13, true], ["0", 0, true]])(
+    "%j vs %d is %s", (v, a, ok) => expect(isCorrect(v as string, a as number)).toBe(ok));
 });

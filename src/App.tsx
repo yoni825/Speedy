@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { DEFAULTS, DURATIONS, isValid, nextQuestion, Op, Question, Range, Settings, settingsKey } from "./game";
+import { DEFAULTS, DURATIONS, isCorrect, isValid, nextQuestion, Op, Question, Range, Settings, settingsKey } from "./game";
 import { loadRuns, loadSettings, loadTheme, Run, saveRun, saveSettings, saveTheme } from "./storage";
 import { applyTheme, THEMES } from "./themes";
 
@@ -99,7 +99,7 @@ function Game({ settings, onQuit, onDone }: { settings: Settings; onQuit: () => 
   }, [left <= 0]);
 
   const change = (v: string) => {
-    if (v.trim() !== "" && Number(v) === q.answer) {
+    if (isCorrect(v, q.answer)) {
       const t = performance.now();
       times.current.push((t - qStart.current) / 1000);
       qStart.current = t;

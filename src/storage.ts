@@ -1,4 +1,5 @@
 import { DEFAULTS, isValid, Settings } from "./game";
+import { THEMES } from "./themes";
 
 export type Run = { key: string; score: number; times: number[]; date: number };
 
@@ -44,6 +45,7 @@ export function loadSettings(): Settings {
   return DEFAULTS;
 }
 
-export const saveSettings = (s: Settings) => write(SETTINGS, s);
-export const loadTheme = () => { const t = read<unknown>(THEME); return typeof t === "number" ? t : 0; };
+// Half-typed (invalid) settings must not replace the last good ones.
+export const saveSettings = (s: Settings) => { if (isValid(s)) write(SETTINGS, s); };
+export const loadTheme = () => { const t = read<unknown>(THEME); return Number.isInteger(t) && (t as number) >= 0 && (t as number) < THEMES.length ? (t as number) : 0; };
 export const saveTheme = (i: number) => write(THEME, i);
