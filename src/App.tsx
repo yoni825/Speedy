@@ -81,7 +81,7 @@ function Setup(p: { settings: Settings; setSettings: (s: Settings) => void; them
   );
 }
 
-function Game({ settings, onQuit, onDone }: { settings: Settings; onQuit: () => void; onDone: (r: Run) => void }) {
+export function Game({ settings, onQuit, onDone }: { settings: Settings; onQuit: () => void; onDone: (r: Run) => void }) {
   const [q, setQ] = useState<Question>(() => nextQuestion(settings, null));
   const [value, setValue] = useState("");
   const [now, setNow] = useState(() => performance.now());
@@ -94,8 +94,10 @@ function Game({ settings, onQuit, onDone }: { settings: Settings; onQuit: () => 
   useEffect(() => {
     const id = setInterval(() => setNow(performance.now()), 100);
     const esc = (e: KeyboardEvent) => e.key === "Escape" && onQuit();
+    const refocus = () => input.current?.focus();
     window.addEventListener("keydown", esc);
-    return () => { clearInterval(id); window.removeEventListener("keydown", esc); };
+    window.addEventListener("focus", refocus);
+    return () => { clearInterval(id); window.removeEventListener("keydown", esc); window.removeEventListener("focus", refocus); };
   }, [onQuit]);
 
   useEffect(() => {
