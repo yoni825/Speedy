@@ -11,7 +11,7 @@ Offline mental arithmetic practice for Windows (Zetamac inspiration).
 
 Your scores live in the app's local storage. Uninstalling may remove them.
 
-To publish a new release: `git tag v0.1.1 && git push origin v0.1.1`. Bump `version` in `src-tauri/tauri.conf.json` first.
+To publish a new release: bump `version` in `src-tauri/tauri.conf.json`, then on GitHub go to **Releases > Draft a new release**, type a new tag like `v0.1.1`, and click **Publish**. The build attaches the installer in about 10 minutes. (Pushing a `v*` tag from the command line works too.)
 
 Builds from plain pushes are also under **Actions > build > Artifacts**, but GitHub deletes those after 90 days.
 
