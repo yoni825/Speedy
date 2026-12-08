@@ -1,6 +1,6 @@
 # Speedy
 
-Offline mental arithmetic practice for Windows (Zetamac-style).
+Offline mental arithmetic practice for Windows (Zetamac inspiration).
 
 ## Download and install
 
